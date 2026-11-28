@@ -7,7 +7,6 @@ target/
 .env
 *.log
 target-app/
-target-stockroom/
 # Python packaging
 *.egg-info/
 dist/

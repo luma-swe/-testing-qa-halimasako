@@ -1,58 +1,46 @@
-# Checkpoint 1 – Project Setup and Initial Prototype
+# CP1 Evidence — D01: Incorrect Stock-Out Calculation
 
+## 1. Target Application
 
-## 1. Project Structure
+Stockroom — an inventory management application.
 
-The initial StateGuard implementation consists of:
+## 2. Controlled Defect
 
-- `src/stateguard/runner.py`: Sends HTTP requests and compares actual and expected status codes.
-- `src/stateguard/reporter.py`: Displays test results and execution summaries.
-- `src/stateguard/__init__.py`: Exposes the main StateGuard functions.
-- `src/stateguard/__main__.py`: Provides an executable entry point.
-- `tests/test_runner.py`: Contains automated tests for the runner.
+The stock-out calculation deducts one additional unit from the product's inventory.
 
-## 2. Initial Prototype
+## 3. Test Scenario
 
-The initial prototype supports:
+- Product ID: 2
+- Initial stock: 15 units
+- Requested stock-out: 2 units
 
-1. Sending HTTP requests to a running API.
-2. Supporting different HTTP methods.
-3. Sending JSON request bodies.
-4. Capturing successful and error HTTP responses.
-5. Comparing actual HTTP status codes with expected status codes.
-6. Reporting individual test results.
+## 4. Independent Oracle Calculation
 
-## 3. Controlled Defect D01
+StateGuard independently calculates the expected stock balance:
 
-One controlled defect was introduced into the target application's input validation mechanism.
+15 - 2 = 13 units
 
-**Defect:** Negative quantities are incorrectly accepted when the quantity is exactly -1.
+## 5. Actual Application Result
 
-Original validation condition:
+Stockroom recorded the following transaction:
 
-`quantity < 0`
+- Movement type: OUT
+- Recorded stock change: -3
+- Quantity before: 15
+- Quantity after: 12
 
-Modified validation condition:
+## 6. Test Result
 
-`quantity < -1`
+**Expected stock:** 13 units
 
-As a result, a request containing a quantity of -1 is accepted instead of being rejected.
+**Actual stock:** 12 units
 
-## 4. Testing and Results
+**StateGuard verdict:** FAIL
 
-The original target application passed all 17 of its existing tests before defect injection.
+## 7. Conclusion
 
-After introducing D01:
+The Stockroom application accepted the stock-out transaction but deducted one additional unit.
 
-- 16 original application tests passed.
-- 1 original application test failed, confirming the changed validation behaviour.
+StateGuard detected this discrepancy using its independent stock calculation oracle, without relying on the target application's recorded stock change.
 
-Two StateGuard integration tests were implemented:
-
-| Test | Expected result | Outcome |
-|---|---|---|
-| Create item with valid data | HTTP 201 | PASS |
-| Reject negative quantity (D01) | HTTP 400 | FAIL detected by StateGuard |
-
-The StateGuard test suite itself reported **2 passed**. The second test passes because it successfully confirms that StateGuard detects the incorrect HTTP 201 response.
-
+This demonstrates the detection of controlled defect D01.
