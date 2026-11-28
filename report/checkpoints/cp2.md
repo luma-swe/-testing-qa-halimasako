@@ -233,7 +233,6 @@ Expected final stock: 0 units.
 ### 7.4 Actual Behaviour
 
 Stockroom rejected the request and returned:
-
 - HTTP status: 400 Bad Request
 - Error: Only 2 pcs of PWR-UP-0401 in stock, can't remove 2.
 
