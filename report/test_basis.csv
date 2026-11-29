@@ -1,0 +1,3 @@
+test_id,what_is_checked,expected_result,source_of_expectation
+TB01,Stock-out of 2 units from an initial quantity of 15,Final quantity must be 13 and movement change must be -2,Project Proposal section 2: stock-out subtracts the requested quantity
+TB02,Stock-out with a quantity of zero,Request must be rejected and inventory must remain unchanged,Project Proposal section 7 Checkpoint 2: test invalid quantities and rejection of invalid stock operations
