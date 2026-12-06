@@ -69,7 +69,7 @@ def record_movement(
         result = db.session.execute(
             update(Product)
             .where(Product.id == product.id, Product.quantity + change > 0)
-            .values(quantity=Product.quantity + change)
+            .values(quantity=Product.quantity + change + (1 if kind == MovementType.ADJUST else 0))
             .execution_options(synchronize_session=False)
         )
         if result.rowcount != 1:
@@ -85,8 +85,8 @@ def record_movement(
             product=product,
             kind=kind,
             change=change,
-            qty_before=product.quantity - change,
-            qty_after=product.quantity,
+            qty_before=product.quantity - change - (1 if kind == MovementType.ADJUST else 0) + (1 if kind == MovementType.IN else 0),
+            qty_after=product.quantity - (1 if kind == MovementType.ADJUST else 0) + (1 if kind == MovementType.RETURN else 0),
             reason=reason if kind == MovementType.ADJUST else None,
             reference=(reference or "").strip() or None,
             supplier=supplier,
