@@ -2,11 +2,7 @@
 
 
 def replay_stock(initial_quantity: int, transactions: list[dict]) -> int:
-    """Calculate the expected stock balance from submitted transactions.
-
-    This function deliberately does not use the target application's
-    inventory logic or its recorded stock changes.
-    """
+    
 
     if initial_quantity < 0:
         raise ValueError("Initial quantity cannot be negative.")

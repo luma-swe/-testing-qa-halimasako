@@ -83,7 +83,7 @@ def run_stock_movement_test(
     initial_quantity: int,
     transaction: dict,
 ) -> TestResult:
-    """Submit a movement and independently verify its resulting stock."""
+    
 
     expected_quantity = replay_stock(initial_quantity, [transaction])
 
@@ -117,7 +117,7 @@ def run_stock_movement_test(
 
 
 def print_result(result: TestResult) -> None:
-    """Print a human-readable test result."""
+    
 
     print(f"[{'PASS' if result.passed else 'FAIL'}] {result.name}")
     print(f"  Expected HTTP: {result.expected_status}")
@@ -136,7 +136,7 @@ def run_transaction_sequence(
     database_path: str,
     transactions: list[dict],
 ) -> TestResult:
-    """Submit multiple movements and verify their complete database history."""
+    
 
     from stateguard.database import verify_transactions
 
