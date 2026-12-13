@@ -167,4 +167,42 @@ def test_multiple_transactions_are_verified_in_sequence(tmp_path):
 
     errors = verify_transactions(database, 1, 10, transactions)
 
-    assert errors == []    
+    assert errors == []   
+
+def test_historical_snapshot_remains_unchanged_after_later_movement(tmp_path):
+    database = tmp_path / "snapshot.db"
+
+    create_test_database(
+        database,
+        [(101, 1, "in", 5, 10, 15)],
+        15,
+    )
+
+    with sqlite3.connect(database) as connection:
+        original = connection.execute(
+            """
+            SELECT kind, change, qty_before, qty_after
+            FROM stock_movements WHERE id = 101
+            """
+        ).fetchone()
+
+        connection.execute(
+            """
+            INSERT INTO stock_movements
+            (id, product_id, kind, change, qty_before, qty_after)
+            VALUES (102, 1, 'out', -3, 15, 12)
+            """
+        )
+        connection.execute(
+            "UPDATE products SET quantity = 12 WHERE id = 1"
+        )
+
+        after = connection.execute(
+            """
+            SELECT kind, change, qty_before, qty_after
+            FROM stock_movements WHERE id = 101
+            """
+        ).fetchone()
+
+    assert after == original
+    assert original == ("in", 5, 10, 15) 

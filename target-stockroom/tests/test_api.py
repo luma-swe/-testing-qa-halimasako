@@ -106,3 +106,20 @@ def test_csrf_is_enforced_on_forms_and_ajax(csrf_app):
     assert response.status_code == 201
     with csrf_app.app_context():
         assert get_product().quantity == 9
+
+
+def test_failed_movement_preserves_quantity_and_history(as_staff, ctx):
+    from app.models import StockMovement
+
+    quantity_before = get_product().quantity
+    movements_before = db.session.query(StockMovement).count()
+
+    response = as_staff.post(
+        "/api/products/1/movements",
+        json={"kind": "out", "quantity": 50},
+    )
+
+    assert response.status_code == 400
+    assert get_product().quantity == quantity_before
+    assert db.session.query(StockMovement).count() == movements_before
+       
