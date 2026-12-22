@@ -26,9 +26,7 @@ from .forms import MovementForm
 @login_required
 def new_movement():
     allow_adjust = current_user.has_role(Role.MANAGER)
-    if request.method == "POST" and request.form.get("kind") == MovementType.ADJUST:
-        if not allow_adjust:
-            abort(403)
+    # D12: Manager-only adjustment authorization check removed.
 
     form = MovementForm(allow_adjust=allow_adjust)
     if request.method == "GET":

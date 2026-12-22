@@ -1,0 +1,30 @@
+.FF.F.FF..................................F..............F.............. [ 57%]
+................FFFF..FFF.....FFF.F...................                   [100%]
+=============================== warnings summary ===============================
+tests/test_api.py: 2 warnings
+tests/test_products.py: 8 warnings
+tests/test_rbac.py: 4 warnings
+tests/test_users.py: 6 warnings
+  /Library/Frameworks/Python.framework/Versions/3.11/lib/python3.11/site-packages/wtforms/fields/core.py:427: DeprecationWarning: Passing SelectField choices as tuples is deprecated and will be removed in wtforms 3.4. Please use SelectChoice instead.
+    return self.field_class(*self.args, **kw)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED target-stockroom/tests/test_api.py::test_dashboard_reflects_a_new_movement
+FAILED target-stockroom/tests/test_api.py::test_alerts_payload - sqlalchemy.e...
+FAILED target-stockroom/tests/test_api.py::test_quick_movement_endpoint - Ass...
+FAILED target-stockroom/tests/test_api.py::test_csrf_is_enforced_on_forms_and_ajax
+FAILED target-stockroom/tests/test_api.py::test_failed_movement_preserves_quantity_and_history
+FAILED target-stockroom/tests/test_rbac.py::test_staff_gets_403[post-/stock/new-data0]
+FAILED target-stockroom/tests/test_rbac.py::test_staff_can_record_stock_out
+FAILED target-stockroom/tests/test_stock.py::test_stock_in_adds_quantity_and_records_before_after
+FAILED target-stockroom/tests/test_stock.py::test_stock_out_subtracts_quantity
+FAILED target-stockroom/tests/test_stock.py::test_return_adds_stock_back - as...
+FAILED target-stockroom/tests/test_stock.py::test_adjustment_takes_a_signed_change_and_a_reason
+FAILED target-stockroom/tests/test_stock.py::test_stock_can_never_go_negative
+FAILED target-stockroom/tests/test_stock.py::test_selling_exactly_what_is_left_reaches_zero
+FAILED target-stockroom/tests/test_stock.py::test_bad_quantities_are_rejected[0]
+FAILED target-stockroom/tests/test_stock.py::test_failed_ledger_write_rolls_back_the_quantity
+FAILED target-stockroom/tests/test_stock.py::test_low_stock_detection_and_ordering
+FAILED target-stockroom/tests/test_stock.py::test_crossing_the_reorder_level_is_flagged
+FAILED target-stockroom/tests/test_stock.py::test_demo_history_forms_an_unbroken_ledger

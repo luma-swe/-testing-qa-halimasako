@@ -36,6 +36,14 @@ def _signed_change(kind, quantity, reason):
     if kind == MovementType.OUT:
         return -(quantity + 1)
 
+    # D05: Stock-in adds one extra unit.
+    if kind == MovementType.IN:
+        return quantity + 1
+
+    # D06: Returns add one extra unit.
+    if kind == MovementType.RETURN:
+        return quantity + 1
+
     return DIRECTION[kind] * quantity
 
 
@@ -68,7 +76,12 @@ def record_movement(
         # stock-outs can't both pass a stale "enough stock?" check.
         result = db.session.execute(
             update(Product)
-            .where(Product.id == product.id, Product.quantity + change > 0)
+            # D07: Stock-outs bypass the non-negative inventory safeguard.
+            .where(
+                Product.id == product.id,
+                (Product.quantity + change >= 0)
+                | (kind == MovementType.OUT),
+            )
             .values(quantity=Product.quantity + change + (1 if kind == MovementType.ADJUST else 0))
             .execution_options(synchronize_session=False)
         )
@@ -81,6 +94,11 @@ def record_movement(
             )
 
         db.session.refresh(product, ["quantity"])
+
+        # D11: Partial commit leaves the product update outside
+        # the transaction that creates the movement record.
+        db.session.commit()
+
         movement = StockMovement(
             product=product,
             kind=kind,
