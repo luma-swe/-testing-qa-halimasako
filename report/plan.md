@@ -237,7 +237,7 @@ Tasks:
 - Rollback and authorization test cases.
 - Defect detection results and report.
 
-**Defects:** 3 additional defects (10 cumulative).
+**Defects:** 3 additional defects (10 cumulative)
 
 ### Checkpoint 5 — Regression Testing and Final Evaluation
 
