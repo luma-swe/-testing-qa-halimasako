@@ -6,3 +6,13 @@ node_modules/
 target/
 .env
 *.log
+target-app/
+# Python packaging
+*.egg-info/
+dist/
+build/
+
+# Python testing
+.pytest_cache/
+.coverage
+htmlcov/
